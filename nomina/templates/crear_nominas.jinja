@@ -1,0 +1,45 @@
+{% extends 'index.jinja' %}
+
+{% block titulo %}
+  <title>Crear Nómina</title>
+{% endblock titulo %}
+
+{% block body %}
+  <div class="container">
+    <div class="card p-4 mx-auto d-block" style="width: 40em;">
+      <h2 class="text-center">Crear Nómina</h2>
+      <form method="post" action="{% url 'Crear_Nomina' %}">
+        {% csrf_token %}
+        <div class="gap-3 d-flex flex-column">
+
+          <div class="row">
+            <div class="col">
+              <label class="form-label" for="id_empleado">Empleado</label>
+              {{ formulario.empleado }}
+            </div>
+            <div class="col">
+              <label class="form-label" for="id_aniomes">Año Mes</label>
+              {{ formulario.aniomes }}
+            </div>
+          </div>
+
+          <div class="row">
+            <div class="col">
+              <label class="form-label" for="id_bono">Bono</label>
+              {{ formulario.bono }}
+            </div>
+            <div class="col">
+              <label class="form-label" for="id_prestamo">Préstamo</label>
+              {{ formulario.prestamo }}
+            </div>
+          </div>
+
+          <div class="row mt-3">
+            <button class="btn btn-primary w-100" type="submit">Crear Nómina</button>
+          </div>
+
+        </div>
+      </form>
+    </div>
+  </div>
+{% endblock body %}
